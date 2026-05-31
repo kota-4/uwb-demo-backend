@@ -1,0 +1,10 @@
+# * 安定版の一例
+# requirements.txt
+fastapi==0.104.1
+uvicorn[standard]==0.24.0.post1
+pydantic==2.5.2
+numpy==1.26.2
+pytest==7.4.3
+sqlalchemy==2.0.23
+aiosqlite==0.19.0
+scikit-learn

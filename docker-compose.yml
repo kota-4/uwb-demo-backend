@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: .
+    container_name: uwb-backend-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      # ローカルのディレクトリをコンテナの/codeに同期（ホットリロード用）
+      - ./:/code
+    # 開発モード（--reload付き）でFastAPIを起動
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      # 環境変数が必要な場合はここに記述
+      - TZ=Asia/Tokyo
+      - PYTHONPATH=/code
